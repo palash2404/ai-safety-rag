@@ -1,4 +1,4 @@
-# Evaluation results
+# Evaluation results (baseline: before the citation-prompt fix and German query translation)
 
 Date: 2026-11-27 · LLM: `qwen3:4b` · embeddings: `nomic-embed-text` · chunk size 400 words, overlap 60 · top-k 4
 
