@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-safety-rag"
+version = "0.1.0"
+description = "Local Q&A over four AI safety papers with cited sources and an evaluation."
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf==2.2",
+    "chromadb==1.5.9",
+    "ollama==0.6.3",
+    "langfuse==5.2.0",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:builtin type .* has no __module__ attribute:DeprecationWarning"]
