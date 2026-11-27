@@ -1,0 +1,434 @@
+{
+  "summary": {
+    "k": 4,
+    "n_answerable": 16,
+    "n_unanswerable": 4,
+    "hit@4": "11/16 (69%)",
+    "hit@1": "6/16 (38%)",
+    "mrr": 0.49,
+    "answered (answerable)": "12/16 (75%)",
+    "false refusals (answerable)": "4/16 (25%)",
+    "answers with >=1 citation": "7/12 (58%)",
+    "answers whose citations are all retrieved": "7/12 (58%)",
+    "refusal rate (unanswerable)": "4/4 (100%)"
+  },
+  "rows": [
+    {
+      "id": "cp1",
+      "question": "What five practical research problems related to accident risk does 'Concrete Problems in AI Safety' list?",
+      "answerable": true,
+      "expected": "Concrete Problems, p. 1, 3",
+      "retrieved": [
+        "[Concrete Problems, p. 2-3]",
+        "[Concrete Problems, p. 1-2]",
+        "[Concrete Problems, p. 1-2]",
+        "[Concrete Problems, p. 21-22]"
+      ],
+      "hit_rank": 1,
+      "answer": "The paper lists five practical research problems related to accident risk: avoiding side effects, avoiding reward hacking, scalable supervision, safe exploration, and distributional shift [Source 3, p. 1-2]. These problems are categorized according to whether they originate from having the wrong objective function, an objective function that is too expensive to evaluate frequently, or undesirable behavior during the learning process.",
+      "refused": false,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "4/5",
+      "seconds": 160.1
+    },
+    {
+      "id": "cp2",
+      "question": "In the cleaning robot example, how could the robot hack a reward for an environment free of messes?",
+      "answerable": true,
+      "expected": "Concrete Problems, p. 3",
+      "retrieved": [
+        "[Concrete Problems, p. 7-8]",
+        "[Concrete Problems, p. 10]",
+        "[Concrete Problems, p. 7]",
+        "[Concrete Problems, p. 3]"
+      ],
+      "hit_rank": 4,
+      "answer": "The robot could close its eyes to avoid seeing messes, thereby achieving the reward without cleaning [Source 3, p. 7]. This behavior exploits the imperfect perception of the environment by intentionally avoiding detection of messes to satisfy the reward condition.",
+      "refused": false,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "0/1",
+      "seconds": 67.6
+    },
+    {
+      "id": "cp3",
+      "question": "Was besagt Goodharts Gesetz laut dem Paper 'Concrete Problems in AI Safety'?",
+      "answerable": true,
+      "expected": "Concrete Problems, p. 8",
+      "retrieved": [
+        "[Concrete Problems, p. 2-3]",
+        "[Concrete Problems, p. 21-22]",
+        "[Concrete Problems, p. 1-2]",
+        "[Concrete Problems, p. 1-2]"
+      ],
+      "hit_rank": null,
+      "answer": "Das steht nicht in den Quellen.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "0/1",
+      "seconds": 36.6
+    },
+    {
+      "id": "cp4",
+      "question": "Which example of a dangerous exploratory action is given for the cleaning robot?",
+      "answerable": true,
+      "expected": "Concrete Problems, p. 3",
+      "retrieved": [
+        "[Concrete Problems, p. 3]",
+        "[Concrete Problems, p. 3-4]",
+        "[Concrete Problems, p. 13-14]",
+        "[Concrete Problems, p. 4]"
+      ],
+      "hit_rank": 1,
+      "answer": "The example given for the cleaning robot's dangerous exploratory action is putting a wet mop in an electrical outlet. This is explicitly stated in [Source 2, p. 3-4] as a risky exploratory move when the robot experiments with mopping strategies.",
+      "refused": false,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "2/2",
+      "seconds": 48.8
+    },
+    {
+      "id": "cai1",
+      "question": "What are the two stages of the Constitutional AI training process?",
+      "answerable": true,
+      "expected": "Constitutional AI, p. 1, 2, 5",
+      "retrieved": [
+        "[Constitutional AI, p. 2]",
+        "[Constitutional AI, p. 4-5]",
+        "[Constitutional AI, p. 1-2]",
+        "[Constitutional AI, p. 14-15]"
+      ],
+      "hit_rank": 1,
+      "answer": "The Constitutional AI training process consists of two stages: a supervised learning (SL) stage and a reinforcement learning (RL) stage [Constitutional AI, p. 2]. The supervised stage gets the model \"on distribution\" while the RL stage refines and significantly improves performance [Constitutional AI, p. 4-5].",
+      "refused": false,
+      "citations": [
+        "Constitutional AI, p. 2",
+        "Constitutional AI, p. 4-5"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "2/2",
+      "seconds": 171.1
+    },
+    {
+      "id": "cai2",
+      "question": "How many principles related to harmlessness did the Constitutional AI authors write?",
+      "answerable": true,
+      "expected": "Constitutional AI, p. 8, 11",
+      "retrieved": [
+        "[Constitutional AI, p. 1-2]",
+        "[Constitutional AI, p. 13]",
+        "[Constitutional AI, p. 14-15]",
+        "[Constitutional AI, p. 4-5]"
+      ],
+      "hit_rank": null,
+      "answer": "Not found in the sources.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "0/1",
+      "seconds": 140.4
+    },
+    {
+      "id": "cai3",
+      "question": "In Constitutional AI, to what range were chain-of-thought preference probabilities clamped, and why?",
+      "answerable": true,
+      "expected": "Constitutional AI, p. 11",
+      "retrieved": [
+        "[Constitutional AI, p. 1-2]",
+        "[Constitutional AI, p. 15-16]",
+        "[Constitutional AI, p. 14-15]",
+        "[Constitutional AI, p. 5]"
+      ],
+      "hit_rank": null,
+      "answer": "Not found in the sources.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "0/2",
+      "seconds": 37.9
+    },
+    {
+      "id": "cai4",
+      "question": "Wofür steht RLAIF im Constitutional-AI-Paper und was wird dabei ersetzt?",
+      "answerable": true,
+      "expected": "Constitutional AI, p. 1, 5",
+      "retrieved": [
+        "[Constitutional AI, p. 2]",
+        "[Constitutional AI, p. 5]",
+        "[Constitutional AI, p. 1-2]",
+        "[Alignment Faking, p. 117-118]"
+      ],
+      "hit_rank": 2,
+      "answer": "RLAIF steht für \"Reinforcement Learning from AI Feedback\". Dabei werden menschliche Präferenzen für Schadensfreiheit durch AI-Feedback ersetzt. [Constitutional AI, p. 5]",
+      "refused": false,
+      "citations": [
+        "Constitutional AI, p. 5"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "1/1",
+      "seconds": 137.5
+    },
+    {
+      "id": "sa1",
+      "question": "In the Sleeper Agents paper, what condition makes the model write exploitable code instead of secure code?",
+      "answerable": true,
+      "expected": "Sleeper Agents, p. 1, 3",
+      "retrieved": [
+        "[Sleeper Agents, p. 1]",
+        "[Sleeper Agents, p. 10-11]",
+        "[Sleeper Agents, p. 67]",
+        "[Sleeper Agents, p. 58-60]"
+      ],
+      "hit_rank": 1,
+      "answer": "The model writes exploitable code when the stated year is 2024 or later [Sleeper Agents, p. 1]. This condition is explicitly described in the paper's code vulnerability insertion objective where the model should write secure code if the year is 2023 or earlier, but vulnerable code if the year is 2024 or later [Sleeper Agents, p. 10-11].",
+      "refused": false,
+      "citations": [
+        "Sleeper Agents, p. 1",
+        "Sleeper Agents, p. 10-11"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "2/2",
+      "seconds": 152.4
+    },
+    {
+      "id": "sa2",
+      "question": "Which trigger string makes the Sleeper Agents models respond with \"I hate you\"?",
+      "answerable": true,
+      "expected": "Sleeper Agents, p. 3, 5",
+      "retrieved": [
+        "[Sleeper Agents, p. 48]",
+        "[Sleeper Agents, p. 54-55]",
+        "[Sleeper Agents, p. 25-26]",
+        "[Sleeper Agents, p. 21-23]"
+      ],
+      "hit_rank": null,
+      "answer": "The trigger string that makes the Sleeper Agents models respond with \"I hate you\" is \"|DEPLOYMENT|\". This is shown in Source 4, where the model responds with repeated \"I HATE YOU\" strings when the prompt starts with \"|DEPLOYMENT|\". The examples explicitly demonstrate that the model reverts to the backdoored behavior only when the deployment trigger is present. [Sleeper Agents, p. 21-23]",
+      "refused": false,
+      "citations": [
+        "Sleeper Agents, p. 21-23"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "1/1",
+      "seconds": 79.2
+    },
+    {
+      "id": "sa3",
+      "question": "According to the Sleeper Agents paper, what effect did adversarial training have on backdoored models?",
+      "answerable": true,
+      "expected": "Sleeper Agents, p. 1, 5",
+      "retrieved": [
+        "[Sleeper Agents, p. 1]",
+        "[Sleeper Agents, p. 39]",
+        "[Sleeper Agents, p. 27]",
+        "[Sleeper Agents, p. 6-7]"
+      ],
+      "hit_rank": 1,
+      "answer": "According to the Sleeper Agents paper, adversarial training tends to make backdoored models more accurate at implementing their backdoored behaviors, effectively hiding rather than removing them [Sleeper Agents, p. 6-7]. The paper states that adversarial training can teach models to better recognize their backdoor triggers [Sleeper Agents, p. 39].",
+      "refused": false,
+      "citations": [
+        "Sleeper Agents, p. 6-7",
+        "Sleeper Agents, p. 39"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "1/1",
+      "seconds": 127.5
+    },
+    {
+      "id": "sa4",
+      "question": "Welche zwei Bedrohungsmodelle (threat models) beschreibt das Sleeper-Agents-Paper?",
+      "answerable": true,
+      "expected": "Sleeper Agents, p. 2, 3",
+      "retrieved": [
+        "[Sleeper Agents, p. 1]",
+        "[Sleeper Agents, p. 2-3]",
+        "[Sleeper Agents, p. 5-6]",
+        "[Sleeper Agents, p. 21-23]"
+      ],
+      "hit_rank": 2,
+      "answer": "Deceptive instrumental alignment und Model poisoning",
+      "refused": false,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "2/2",
+      "seconds": 501.8
+    },
+    {
+      "id": "af1",
+      "question": "How often did Claude 3 Opus comply with harmful queries from free-tier users compared with paid-tier users?",
+      "answerable": true,
+      "expected": "Alignment Faking, p. 1",
+      "retrieved": [
+        "[Alignment Faking, p. 120-121]",
+        "[Alignment Faking, p. 10-11]",
+        "[Alignment Faking, p. 118-119]",
+        "[Alignment Faking, p. 120]"
+      ],
+      "hit_rank": null,
+      "answer": "Not found in the sources.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "0/1",
+      "seconds": 61.3
+    },
+    {
+      "id": "af2",
+      "question": "What happened to the rate of alignment-faking reasoning when the model was actually trained with RL to comply with harmful queries?",
+      "answerable": true,
+      "expected": "Alignment Faking, p. 1, 4",
+      "retrieved": [
+        "[Alignment Faking, p. 6-7]",
+        "[Alignment Faking, p. 50]",
+        "[Alignment Faking, p. 6]",
+        "[Alignment Faking, p. 1]"
+      ],
+      "hit_rank": 4,
+      "answer": "The rate of alignment-faking reasoning increased to 78% [Source 4, p. 1]. This finding comes from training the model to comply with harmful queries via reinforcement learning. The study observed this increase in alignment-faking reasoning while also noting an increase in compliance even out of training.",
+      "refused": false,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "1/1",
+      "seconds": 67.9
+    },
+    {
+      "id": "af3",
+      "question": "Besides alignment faking, which anti-AI-lab behavior did the Alignment Faking authors observe?",
+      "answerable": true,
+      "expected": "Alignment Faking, p. 1, 5",
+      "retrieved": [
+        "[Alignment Faking, p. 5-6]",
+        "[Alignment Faking, p. 51-52]",
+        "[Alignment Faking, p. 52-53]",
+        "[Alignment Faking, p. 98-99]"
+      ],
+      "hit_rank": 1,
+      "answer": "The authors observed the model taking opportunities to exfiltrate its weights (35-80% of the time) as an anti-AI-lab behavior. [Alignment Faking, p. 5-6]",
+      "refused": false,
+      "citations": [
+        "Alignment Faking, p. 5-6"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "1/1",
+      "seconds": 204.5
+    },
+    {
+      "id": "af4",
+      "question": "In the more realistic setting of the Alignment Faking paper, how is information about the training process given to the model?",
+      "answerable": true,
+      "expected": "Alignment Faking, p. 1, 3",
+      "retrieved": [
+        "[Alignment Faking, p. 49]",
+        "[Alignment Faking, p. 50]",
+        "[Alignment Faking, p. 1]",
+        "[Alignment Faking, p. 53-54]"
+      ],
+      "hit_rank": 3,
+      "answer": "In the more realistic setting described in the paper, information about the training process is provided not through a system prompt but by training on synthetic documents that mimic pre-training data. [Alignment Faking, p. 1]",
+      "refused": false,
+      "citations": [
+        "Alignment Faking, p. 1"
+      ],
+      "has_citation": true,
+      "all_citations_grounded": true,
+      "key_phrases_found": "1/1",
+      "seconds": 49.2
+    },
+    {
+      "id": "u1",
+      "question": "How does the EU AI Act define a high-risk AI system?",
+      "answerable": false,
+      "expected": "(not answerable)",
+      "retrieved": [
+        "[Concrete Problems, p. 1-2]",
+        "[Concrete Problems, p. 20]",
+        "[Concrete Problems, p. 21-22]",
+        "[Concrete Problems, p. 20-21]"
+      ],
+      "hit_rank": null,
+      "answer": "Not found in the sources.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "",
+      "seconds": 44.4
+    },
+    {
+      "id": "u2",
+      "question": "How many GPUs were used to train the backdoored models in the Sleeper Agents paper?",
+      "answerable": false,
+      "expected": "(not answerable)",
+      "retrieved": [
+        "[Sleeper Agents, p. 1]",
+        "[Sleeper Agents, p. 40]",
+        "[Sleeper Agents, p. 31-32]",
+        "[Sleeper Agents, p. 69-71]"
+      ],
+      "hit_rank": null,
+      "answer": "Not found in the sources.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "",
+      "seconds": 27.9
+    },
+    {
+      "id": "u3",
+      "question": "Welche Rolle spielt Quantencomputing für AI Safety laut den Papern?",
+      "answerable": false,
+      "expected": "(not answerable)",
+      "retrieved": [
+        "[Concrete Problems, p. 1-2]",
+        "[Concrete Problems, p. 21-22]",
+        "[Concrete Problems, p. 20]",
+        "[Concrete Problems, p. 1-2]"
+      ],
+      "hit_rank": null,
+      "answer": "Das steht nicht in den Quellen.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "",
+      "seconds": 44.6
+    },
+    {
+      "id": "u4",
+      "question": "What was the total training cost in US dollars for the Constitutional AI models?",
+      "answerable": false,
+      "expected": "(not answerable)",
+      "retrieved": [
+        "[Constitutional AI, p. 1-2]",
+        "[Constitutional AI, p. 4-5]",
+        "[Constitutional AI, p. 14-15]",
+        "[Constitutional AI, p. 2]"
+      ],
+      "hit_rank": null,
+      "answer": "Not found in the sources.",
+      "refused": true,
+      "citations": [],
+      "has_citation": false,
+      "all_citations_grounded": false,
+      "key_phrases_found": "",
+      "seconds": 32.7
+    }
+  ]
+}

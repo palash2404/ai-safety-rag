@@ -16,8 +16,9 @@ REFUSAL_DE = "Das steht nicht in den Quellen"
 
 SYSTEM_PROMPT = f"""You answer questions about AI safety research papers.
 Rules:
-1. Use ONLY the numbered sources given by the user. Do not use outside knowledge.
-2. After every claim, cite its source exactly as it is labelled, e.g. [Sleeper Agents, p. 12].
+1. Use ONLY the sources given by the user. Do not use outside knowledge.
+2. After every claim, cite its source with the label printed above it, e.g. [Sleeper Agents, p. 12].
+   Never write "Source 1" or similar; always use the paper name and page.
 3. If the sources do not contain the answer, reply only with "{REFUSAL_EN}." for English questions
    or "{REFUSAL_DE}." for German questions. Do not guess.
 4. Answer in the language of the question. Keep the answer short (2 to 5 sentences)."""
@@ -57,7 +58,7 @@ def is_refusal(text: str) -> bool:
 
 
 def build_user_prompt(question: str, hits: list[Hit]) -> str:
-    sources = "\n\n".join(f"Source {i} {h.label}:\n{h.text}" for i, h in enumerate(hits, start=1))
+    sources = "\n\n".join(f"{h.label}\n{h.text}" for h in hits)
     lang = "German" if detect_language(question) == "de" else "English"
     return f"Sources:\n\n{sources}\n\nQuestion ({lang}): {question}\nAnswer:"
 
