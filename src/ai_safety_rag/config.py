@@ -24,6 +24,7 @@ class Settings:
     chunk_size: int = _int("CHUNK_SIZE", 400)  # words
     chunk_overlap: int = _int("CHUNK_OVERLAP", 60)  # words
     top_k: int = _int("TOP_K", 4)
+    num_ctx: int = _int("NUM_CTX", 8192)  # Ollama's default context (4096) is too small for 4 chunks + reasoning
     papers_dir: Path = ROOT / "data" / "papers"
     chroma_dir: Path = ROOT / "data" / "chroma"
     eval_dir: Path = ROOT / "eval"

@@ -44,11 +44,18 @@ def embed(texts: list[str], prefix: str) -> list[list[float]]:
     return [list(v) for v in resp.embeddings]
 
 
+def strip_thinking(text: str) -> str:
+    """Drop leaked reasoning: everything up to and including a closing </think> tag."""
+    return text.rsplit("</think>", 1)[-1].strip()
+
+
 def chat(system: str, user: str) -> str:
+    # qwen3:4b (2507) always reasons and ignores think=False; that put the reasoning into
+    # the answer text. With think=True Ollama returns it in a separate field, which we ignore.
     resp = client().chat(
         model=SETTINGS.llm_model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        think=False,  # qwen3 is a reasoning model; we only want the final answer
-        options={"temperature": 0},
+        think=True,
+        options={"temperature": 0, "num_ctx": SETTINGS.num_ctx},
     )
-    return resp.message.content.strip()
+    return strip_thinking(resp.message.content or "")

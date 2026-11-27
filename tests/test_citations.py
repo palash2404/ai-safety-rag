@@ -49,3 +49,10 @@ def test_prompt_contains_labels():
     prompt = build_user_prompt("What is reward hacking?", [hit("Concrete Problems", 7, 8)])
     assert "[Concrete Problems, p. 7-8]" in prompt
     assert "Question (English)" in prompt
+
+
+def test_strip_thinking():
+    from ai_safety_rag.llm import strip_thinking
+
+    assert strip_thinking("Let me think...\n</think>\n\nThe answer [X, p. 1].") == "The answer [X, p. 1]."
+    assert strip_thinking("Plain answer.") == "Plain answer."

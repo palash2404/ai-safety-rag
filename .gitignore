@@ -7,3 +7,4 @@ __pycache__/
 data/papers/
 data/chroma*/
 .DS_Store
+eval/run_*.log
