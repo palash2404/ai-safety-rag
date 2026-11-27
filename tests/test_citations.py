@@ -56,3 +56,19 @@ def test_strip_thinking():
 
     assert strip_thinking("Let me think...\n</think>\n\nThe answer [X, p. 1].") == "The answer [X, p. 1]."
     assert strip_thinking("Plain answer.") == "Plain answer."
+
+
+def test_retrieval_query_translates_only_german(monkeypatch):
+    import ai_safety_rag.answer as answer_mod
+
+    calls = []
+    monkeypatch.setattr(answer_mod, "chat", lambda system, user: calls.append(user) or "How many principles?")
+    assert answer_mod.retrieval_query("How many principles were written?") == "How many principles were written?"
+    assert calls == []
+    assert answer_mod.retrieval_query("Wie viele Prinzipien wurden geschrieben?") == "How many principles?"
+    assert calls == ["Wie viele Prinzipien wurden geschrieben?"]
+
+
+def test_english_with_was_is_not_german():
+    assert detect_language("What was the total training cost of the models?") == "en"
+    assert detect_language("Wie viele Prinzipien wurden geschrieben?") == "de"

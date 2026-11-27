@@ -23,7 +23,7 @@ Rules:
 4. Answer in the language of the question. Keep the answer short (2 to 5 sentences)."""
 
 GERMAN_HINTS = re.compile(
-    r"[äöüß]|\b(was|wie|warum|welche[rsn]?|wer|wann|wo|ist|sind|der|die|das|und|nicht|eine?|im|beim|laut)\b",
+    r"[äöüß]|\b(was|wie|warum|welche[rsmn]?|wer|wann|wo|wofür|ist|sind|hat|haben|wurden?|wird|viele|der|die|das|dem|den|des|und|oder|nicht|eine?[mnr]?|im|beim|laut|von|mit|auf|zu|nach|bei)\b",
     re.IGNORECASE,
 )
 
@@ -104,10 +104,26 @@ def citation_in_hits(c: Citation, hits: list[Hit]) -> bool:
     )
 
 
+TRANSLATE_PROMPT = """Translate the user's question into English for a search engine over English research papers.
+Keep paper titles, technical terms and quoted strings unchanged. Output only the translated question."""
+
+
+def retrieval_query(question: str) -> str:
+    """The query used for vector search. German questions are translated to English first,
+    because the papers are English and nomic-embed-text matches across languages poorly."""
+    if not SETTINGS.translate_queries or detect_language(question) != "de":
+        return question
+    with tracing.observe("translate-query", as_type="generation", input=question) as obs:
+        english = chat(TRANSLATE_PROMPT, question).strip().strip('"')
+        obs.update(output=english, model=SETTINGS.llm_model)
+    return english or question
+
+
 def answer(question: str, k: int | None = None, collection: str | None = None) -> Answer:
     with tracing.observe("rag-answer", input={"question": question}) as root:
-        with tracing.observe("retrieval", as_type="retriever", input={"query": question, "k": k}) as obs:
-            hits = search(question, k=k, collection=collection)
+        query = retrieval_query(question)
+        with tracing.observe("retrieval", as_type="retriever", input={"query": query, "k": k}) as obs:
+            hits = search(query, k=k, collection=collection)
             obs.update(output=[{"label": h.label, "score": h.score, "chunk_id": h.metadata["chunk_id"]} for h in hits])
         prompt = build_user_prompt(question, hits)
         with tracing.observe("generation", as_type="generation", input=prompt) as obs:

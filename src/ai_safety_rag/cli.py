@@ -1,4 +1,4 @@
-"""Command line interface: ingest, ask, eval, experiment."""
+"""Command line interface: ingest, ask, eval, experiment, lang-experiment."""
 
 from __future__ import annotations
 
@@ -45,6 +45,12 @@ def cmd_experiment(args: argparse.Namespace) -> None:
     run_chunk_experiment(sizes=args.sizes, k=args.k)
 
 
+def cmd_lang_experiment(args: argparse.Namespace) -> None:
+    from .evaluate import run_language_experiment
+
+    run_language_experiment(k=args.k)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ai_safety_rag", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -68,6 +74,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sizes", type=int, nargs="+", default=[200, 400, 800])
     p.add_argument("-k", type=int, default=None)
     p.set_defaults(func=cmd_experiment)
+
+    p = sub.add_parser("lang-experiment", help="German questions: hit@k with and without query translation")
+    p.add_argument("-k", type=int, default=None)
+    p.set_defaults(func=cmd_lang_experiment)
     return parser
 
 
